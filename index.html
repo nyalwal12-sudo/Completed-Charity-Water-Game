@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Charity Water Memory Game</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Charity Water Memory Game</h1>
+    <h1><img src="img/water-can-transparent.png" alt="Water Can"> Charity Water Memory Game</h1>
 
     <div class="game-info">
         <div>Score: <span id="score">0</span></div>
@@ -16,12 +17,34 @@
     </div>
 
     <div class="controls">
+        <label for="difficulty">Mode:</label>
+        <select id="difficulty">
+            <option value="easy" selected>Easy</option>
+            <option value="hard">Hard</option>
+            <option value="challenge">Challenge</option>
+        </select>
         <button id="start-btn">Start Game</button>
         <button id="restart-btn">Restart Game</button>
     </div>
 
     <div id="board" class="board"></div>
 
+    <!-- Popup message overlay -->
+    <div id="popup" class="popup" aria-live="polite"></div>
+
     <script src="script.js"></script>
+
+    <p>*Tip: Try getting half way through with no errors.</p>
+
+    <footer>
+      <p>
+        <a href="https://www.charitywater.org/home" target="_blank">
+          Charity: Water
+        </a>
+        <a href="https://www.charitywater.org/take-action" target="_blank">
+          Take Action
+        </a>
+      </p>
+    </footer>
 </body>
 </html>

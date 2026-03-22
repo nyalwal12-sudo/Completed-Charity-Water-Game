@@ -27,20 +27,57 @@ Secondary Colors:
 }
 
 body {
+  border-top: 6px solid #FFD200;
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Libre Baskerville', serif;
   background-color: var(--background);
   color: #1f1f1f;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
-  padding: 20px;
+  padding: 20px 20px 80px; /* leave room for fixed footer */
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #ddd;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  display: inline-block;
+  margin: 0 12px;
+  color: #FFC907;
+}
+
+footer a:hover {
+  color: #2E9DF7;
 }
 
 h1 {
-  color: var(--primary);
+  color: #1f1f1f;
   margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+
+h1 img {
+  height: 1.5em;
+}
+
+p{
+  font-size: 1.1rem;
+  margin-bottom: 20px;
 }
 
 .game-info {
@@ -55,6 +92,21 @@ h1 {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  align-items: center;
+}
+
+#difficulty {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: var(--primary);
+  color: #1f1f1f;
+}
+
+#difficulty:hover {
+  opacity: 0.9;
 }
 
 #start-btn,
@@ -82,7 +134,7 @@ h1 {
 }
 
 .board {
-  width: min(620px, 100%);
+  width: min(900px, 90vw);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
@@ -138,7 +190,7 @@ h1 {
 @media (min-width: 769px) {
   .board {
     grid-template-columns: repeat(4, 1fr);
-    width: 620px;
+    width: min(900px, 90vw);
   }
 
   .card {
@@ -169,4 +221,56 @@ h1 {
     height: 90px;
     font-size: 1.4rem;
   }
+}
+
+footer a {
+  display: block;
+  color:#FFC907; 
+}
+
+footer a:hover {
+  color:#2E9DF7
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+/* Popup message style */
+.popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  max-width: 90vw;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  text-align: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.popup.show {
+  opacity: 1;
+  transform: translate(-50%, -8px);
+}
+
+.popup.info {
+  background: rgba(36, 104, 203, 0.92);
+}
+
+.popup.success {
+  background: rgba(37, 159, 69, 0.92);
+}
+
+.popup.error {
+  background: rgba(217, 69, 70, 0.92);
 }
