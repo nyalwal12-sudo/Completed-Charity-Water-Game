@@ -9,6 +9,7 @@ const startBtn = document.getElementById('start-btn');
 const restartBtn = document.getElementById('restart-btn');
 const popup = document.getElementById('popup');
 
+//Function that shows popup
 function showPopup(message, type = 'info', duration = 3000) {
   if (!popup) return;
   popup.textContent = message;
@@ -23,6 +24,7 @@ function showPopup(message, type = 'info', duration = 3000) {
 const cardsData = ['💧', '🚰', '🌊', '🪣', '🏠', '🌍'];
 const difficultySelect = document.getElementById('difficulty');
 
+//Game difficulties
 const gameModes = {
   easy: {
     time: 30,
@@ -135,6 +137,7 @@ function stopTimer() {
   clearInterval(timer);
 }
 
+//Makes card and handles selection and matching
 function createCard(value) {
   const card = document.createElement('div');
   card.classList.add('card');
@@ -202,6 +205,7 @@ function resetTurn() {
   lockBoard = false;
 }
 
+//Handles boards and cards
 function initializeBoard() {
   board.innerHTML = '';
   const deck = shuffle([...cardsData, ...cardsData]);
@@ -258,6 +262,7 @@ function showConfetti() {
   }, 5000);
 }
 
+//Begins the game
 function startGame() {
   selectedMode = difficultySelect.value || 'easy';
   setMode(selectedMode);
